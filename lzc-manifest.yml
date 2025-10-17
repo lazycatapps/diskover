@@ -1,0 +1,254 @@
+# app 的唯一 id,上架到商店需要保证不要冲突,尽量使用开发者自己的域名作为后缀.
+package: cloud.lazycat.app.liu.diskover
+# app 的版本
+version: 2.3.0
+
+name: Diskover
+keyword: diskover,disk,storage,elasticsearch,file,search
+description: Diskover 磁盘空间管理和文件搜索工具
+
+ext_config:
+  enable_document_access: true            # 挂载 document 目录到 /lzcapp/run/mnt/home
+  # enable_media_access: true               # 挂载 media 目录到 /lzcapp/run/mnt/media
+
+# 软件名称,会显示在启动器之类的地方
+locales:
+  zh:
+    name: Diskover 磁盘分析器
+    description: |
+      ## Diskover 磁盘空间管理和文件搜索工具
+
+      **官方网站：** https://www.diskoverdata.com/
+
+      **仓库地址：** https://github.com/lazycatapps/diskover.git
+
+      Diskover 是一个开源的文件系统爬虫和磁盘空间管理工具，基于 Elasticsearch 构建。它可以帮助你快速找到占用大量磁盘空间的文件和目录，并提供强大的搜索和分析功能。
+
+      本应用提供了完整的 Diskover 环境，包括 Web 界面和 Elasticsearch 后端，支持文件系统索引、搜索和可视化分析。
+
+      ## 主要功能
+
+      - 🔍 快速索引和搜索文件系统
+      - 📊 可视化磁盘空间使用情况
+      - 📈 文件和目录大小分析
+      - 🗂️ 智能文件分类和标签
+      - 🔎 强大的全文搜索功能
+      - 📉 历史数据追踪和趋势分析
+      - 🎯 重复文件检测
+      - 📁 文件类型分布统计
+
+      ## 使用方法
+
+      ### 1. 登录系统
+
+      启动应用后，通过 Web 界面访问 Diskover，使用以下默认账号登录：
+
+      - **用户名**：`diskover`
+      - **密码**：`darkdata`
+
+      ### 2. 配置扫描任务（重要）
+
+      首次启动后需要配置定时扫描任务才会产生数据。请按以下步骤操作：
+
+      1. 登录到 LazyCAT 系统
+      2. 编辑配置文件：`/data/appvar/cloud.lazycat.app.liu.diskover/config/crontabs/abc`
+      3. 配置 cron 定时任务，例如：
+
+      ```cron
+      # min   hour    day     month   weekday command
+      *       *       *       *       *       python3 /app/diskover/diskover.py -i diskover-lazycat-$(date "+%Y%m%d-%H%M%S") /config/
+      ```
+
+      **参数说明**：
+
+      - 前五个字段定义执行时间（分、时、日、月、周）
+      - `-i diskover-lazycat-$(date "+%Y%m%d-%H%M%S")` 指定索引名称（包含时间戳）
+      - 最后的路径参数（如 `/config/`）指定要扫描的目录
+
+      **重要提示**：上面的 `/config/` 仅用于演示。要扫描实际数据，请使用以下路径格式：
+
+      - 扫描用户根目录：`/data/{username}/`（将 `{username}` 替换为实际用户名）
+      - 扫描挂载的文档目录：`/data/{username}/Documents/`
+      - 扫描其他目录：按实际路径配置
+
+      ### 3. 查看扫描结果
+
+      1. 等待扫描任务执行完成（首次扫描大量文件可能需要较长时间）
+      2. 返回 Diskover Web 界面
+      3. 在页面上选择对应的 index 查看分析结果
+      4. 使用搜索功能快速定位文件
+      5. 查看磁盘空间使用分析报告和可视化图表
+
+      ## 配置说明
+
+      - **数据目录**：默认将 `/home/` 目录挂载到了 `/lzcapp/var/data` 路径，便于用户使用
+      - **配置文件**：应用配置保存在 `/lzcapp/var/config` 目录
+      - **定时任务**：配置文件位于 `/lzcapp/var/config/crontabs/abc`
+      - **Elasticsearch**：内置 Elasticsearch 服务，端口 9200 可通过 ingress 访问
+
+      ## 注意事项
+
+      - ⚠️ 首次扫描大量文件可能需要较长时间，请耐心等待
+      - 💾 Elasticsearch 需要足够的内存运行，当前配置为 1GB 堆内存
+      - 🔄 定期重新扫描以更新索引数据
+      - 📊 扫描和索引会占用一定的 CPU 和磁盘 I/O 资源
+      - 🆓 **免费版本限制**：每次扫描会创建新的 index，不支持更新已有 index。如需增量更新功能，请升级到付费版本
+
+  en:
+    name: Diskover
+    description: |
+      ## Diskover Disk Space Management and File Search Tool
+
+      **Official Website:** https://www.diskoverdata.com/
+
+      **Repository:** https://github.com/lazycatapps/diskover.git
+
+      Diskover is an open-source file system crawler and disk space management tool built on Elasticsearch. It helps you quickly find files and directories taking up large amounts of disk space and provides powerful search and analysis capabilities.
+
+      This application provides a complete Diskover environment, including a Web interface and Elasticsearch backend, supporting file system indexing, searching, and visual analysis.
+
+      ## Main Features
+
+      - 🔍 Fast file system indexing and searching
+      - 📊 Visualize disk space usage
+      - 📈 File and directory size analysis
+      - 🗂️ Smart file classification and tagging
+      - 🔎 Powerful full-text search functionality
+      - 📉 Historical data tracking and trend analysis
+      - 🎯 Duplicate file detection
+      - 📁 File type distribution statistics
+
+      ## Usage Instructions
+
+      ### 1. Login to System
+
+      After starting the application, access Diskover through the Web interface with default credentials:
+
+      - **Username**: `diskover`
+      - **Password**: `darkdata`
+
+      ### 2. Configure Scan Tasks (Important)
+
+      After initial startup, you need to configure scheduled scan tasks to generate data. Follow these steps:
+
+      1. Login to LazyCAT system
+      2. Edit configuration file: `/data/appvar/cloud.lazycat.app.liu.diskover/config/crontabs/abc`
+      3. Configure cron scheduled task, for example:
+
+      ```cron
+      # min   hour    day     month   weekday command
+      *       *       *       *       *       python3 /app/diskover/diskover.py -i diskover-lazycat-$(date "+%Y%m%d-%H%M%S") /config/
+      ```
+
+      **Parameter Explanation**:
+
+      - First five fields define execution time (minute, hour, day, month, weekday)
+      - `-i diskover-lazycat-$(date "+%Y%m%d-%H%M%S")` specifies index name (with timestamp)
+      - Last path parameter (e.g., `/config/`) specifies directory to scan
+
+      **Important Note**: The `/config/` above is for demonstration only. To scan actual data, use these path formats:
+
+      - Scan user home directory: `/data/{username}/` (replace `{username}` with actual username)
+      - Scan mounted documents: `/data/{username}/Documents/`
+      - Scan other directories: Configure according to actual paths
+
+      ### 3. View Scan Results
+
+      1. Wait for scan task to complete (initial scan of large number of files may take considerable time)
+      2. Return to Diskover Web interface
+      3. Select corresponding index on the page to view analysis results
+      4. Use search function to quickly locate files
+      5. View disk space usage analysis reports and visualization charts
+
+      ## Configuration
+
+      - **Data Directory**: By default, the `/home/` directory is mounted to the `/lzcapp/var/data` path for user convenience.
+      - **Config Files**: Application configuration saved in `/lzcapp/var/config` directory
+      - **Scheduled Tasks**: Configuration file located at `/lzcapp/var/config/crontabs/abc`
+      - **Elasticsearch**: Built-in Elasticsearch service, port 9200 accessible via ingress
+
+      ## Important Notes
+
+      - ⚠️ Initial scan of large number of files may take considerable time, please be patient
+      - 💾 Elasticsearch requires sufficient memory to run, currently configured with 1GB heap memory
+      - 🔄 Periodically rescan to update index data
+      - 📊 Scanning and indexing will consume CPU and disk I/O resources
+      - 🆓 **Free Version Limitation**: Each scan creates a new index and does not support updating existing indexes. For incremental update functionality, please upgrade to the paid version
+
+# 软件本身的 license
+license: https://github.com/diskoverdata/diskover-community?tab=Apache-2.0-1-ov-file#readme
+
+# 软件的主页,会在商店等地方体现
+homepage: https://github.com/diskoverdata/diskover-community
+
+# lpk 的作者,会在商店等地方体现
+author: liu
+
+# application 作为一个特殊的 container 运行，对应的 service 名称为固定的`app`， 其他 service 可以通过此名称与 app 进行通讯
+application:
+  #是否存在后台任务， 若存在则系统不会对此 app 进行主动休眠等操作
+  background_task: true
+
+  # 期望的 app 域名，如果系统中已经有对应域名则会提示用户选择其他域名。 最终 app 分配到的域名以/lzcapp/run/app.subdomain 为准
+  subdomain: diskover
+
+  routes:
+    - /=http://diskover:80
+
+  depends_on:
+    - diskover
+
+  ingress:
+    - protocol: tcp
+      port: 9200
+      service: elasticsearch
+
+  # 是否启用多实例
+  multi_instance: false
+
+services:
+  diskover:
+    # lzc-cli appstore copy-image lscr.io/linuxserver/diskover
+    image: registry.lazycat.cloud/liu/linuxserver/diskover:bb5dce416a514ad3
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - ES_HOST=elasticsearch
+      - ES_PORT=9200
+    depends_on:
+      - elasticsearch
+    binds:
+      - /lzcapp/var/config:/config
+      - /lzcapp/run/mnt/home:/data
+  elasticsearch:
+    # lzc-cli appstore copy-image docker.elastic.co/elasticsearch/elasticsearch:7.17.22
+    image: registry.lazycat.cloud/liu/elasticsearch/elasticsearch:4da7d5be314d2b3a
+    setup_script: |
+      #!/bin/sh
+      chown -R 1000:1000 /usr/share/elasticsearch/data
+
+      # Create a default demo scheduled task.
+      mkdir -p /config/crontabs/
+      cat > /config/crontabs/abc << 'EOF'
+      # min   hour    day     month   weekday command
+      #0       3       *       *       *       python3 /app/diskover/diskover.py -i diskover-my_index_name /data 2>&1
+      #*       *       *       *       *       python3 /app/diskover/diskover.py -i diskover-lazycat-$(date "+%Y%m%d-%H%M%S") /config/ 2>&1
+      #0       *       *       *       *       python3 /app/diskover/diskover.py -i diskover-home-$(date "+%Y%m%d-%H%M%S") /data/ 2>&1
+      *       *       *       *       *       python3 /app/diskover/diskover.py -i diskover-lazycat-demo /config/ --forcedropexisting 2>&1
+      EOF
+      chown -R 1000:1000 /config/
+
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - bootstrap.memory_lock=true
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    binds:
+      - /lzcapp/var/data:/usr/share/elasticsearch/data
+      - /lzcapp/var/config:/config
+
+unsupported_platforms:
+  - ios
+  - android
+  - tvos
